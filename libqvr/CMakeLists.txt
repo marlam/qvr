@@ -15,7 +15,7 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 # Project
 project(libqvr)
-set(QVR_VERSION 4.1.0)
+set(QVR_VERSION 4.1.1)
 set(QVR_LIBVERSION 5.0.0)
 set(QVR_SOVERSION 5)
 
