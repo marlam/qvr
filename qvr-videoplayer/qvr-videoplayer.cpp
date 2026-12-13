@@ -244,21 +244,21 @@ bool QVRVideoPlayer::initProcess(QVRProcess* /* p */)
         _sink = new VideoSink(_frame, &_frameIsNew);
         _player = new QMediaPlayer;
         _player->connect(_player, &QMediaPlayer::errorOccurred,
-                [=](QMediaPlayer::Error /* error */, const QString& errorString) {
+                [this](QMediaPlayer::Error /* error */, const QString& errorString) {
                     qCritical("Error: %s", qPrintable(errorString));
                     _wantExit = true;
                 });
         _player->connect(_player, &QMediaPlayer::playbackStateChanged,
-                [=](QMediaPlayer::PlaybackState state) {
+                [this](QMediaPlayer::PlaybackState state) {
                     if (state == QMediaPlayer::StoppedState)
                         _wantExit = true;
                 });
         _player->connect(_player, &QMediaPlayer::sourceChanged,
-                [=](const QUrl& source) {
+                [this](const QUrl& source) {
                     _sink->newUrl(source);
                 });
         _player->connect(_player, &QMediaPlayer::metaDataChanged,
-                [=]() {
+                [this]() {
                     _sink->newMetaData(_player->metaData());
                 });
         _player->setVideoOutput(_sink);
