@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2016, 2017, 2018 Computer Graphics Group, University of Siegen
  * Written by Martin Lambers <martin.lambers@uni-siegen.de>
- * Copyright (C) 2024 Martin Lambers <marlam@marlam.de>
+ * Copyright (C) 2024, 2025, 2026 Martin Lambers <marlam@marlam.de>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -240,11 +240,6 @@ typedef enum {
  * \code{.cpp}
  * QApplication app(argc, argv);
  * QVRManager manager(argc, argv);
- * // Set OpenGL context properties:
- * QSurfaceFormat format;
- * format.setProfile(QSurfaceFormat::CoreProfile);
- * format.setVersion(3, 3);
- * QSurfaceFormat::setDefaultFormat(format);
  * // Start the QVR application
  * MyQVRApp myqvrapp;
  * if (!manager.init(&myqvrapp))

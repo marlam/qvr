@@ -1,6 +1,7 @@
 /*
  * Copyright (C) 2016, 2017 Computer Graphics Group, University of Siegen
  * Written by Martin Lambers <martin.lambers@uni-siegen.de>
+ * Copyright (C) 2026 Martin Lambers <marlam@marlam.de>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -386,13 +387,7 @@ int main(int argc, char* argv[])
     QGuiApplication app(argc, argv);
     QVRManager manager(argc, argv);
 
-    /* First set the default surface format that all windows will use */
-    QSurfaceFormat format;
-    format.setProfile(QSurfaceFormat::CoreProfile);
-    format.setVersion(3, 3);
-    QSurfaceFormat::setDefaultFormat(format);
-
-    /* Then start QVR with your app */
+    /* Start QVR with your app */
     QVRVNCViewer qvrapp(argc, argv);
     if (!manager.init(&qvrapp)) {
         qCritical("Cannot initialize QVR manager");
