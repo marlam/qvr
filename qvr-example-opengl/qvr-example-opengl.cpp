@@ -268,7 +268,8 @@ bool QVRExampleOpenGL::initProcess(QVRProcess* /* p */)
     if (isGLES) {
         vertexShaderSource.prepend("#version 300 es\n");
         fragmentShaderSource.prepend("#version 300 es\n"
-                "precision mediump float;\n");
+                "precision highp float;\n"
+                "precision highp int;\n");
         fragmentShaderSource.replace("$WITH_NORMAL_MAPS", "0");
         fragmentShaderSource.replace("$WITH_SPEC_MAPS", "0");
     } else {

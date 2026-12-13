@@ -228,7 +228,8 @@ bool QVRVideoPlayer::initProcess(QVRProcess* /* p */)
     if (isGLES) {
         vertexShaderSource.prepend("#version 300 es\n");
         fragmentShaderSource.prepend("#version 300 es\n"
-                "precision mediump float;\n");
+                "precision highp float;\n"
+                "precision highp int;\n");
     } else {
         vertexShaderSource.prepend("#version 330\n");
         fragmentShaderSource.prepend("#version 330\n");

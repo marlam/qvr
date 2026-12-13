@@ -2,7 +2,7 @@
  * Copyright (C) 2016, 2017, 2018, 2019, 2020, 2021, 2022
  * Computer Graphics Group, University of Siegen
  * Written by Martin Lambers <martin.lambers@uni-siegen.de>
- * Copyright (C) 2022, 2023, 2024 Martin Lambers <marlam@marlam.de>
+ * Copyright (C) 2022, 2023, 2024, 2025, 2026 Martin Lambers <marlam@marlam.de>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -511,7 +511,8 @@ bool QVRWindow::initGL()
             if (QOpenGLContext::currentContext()->isOpenGLES()) {
                 vertexShaderSource.prepend("#version 300 es\n");
                 fragmentShaderSource.prepend("#version 300 es\n"
-                        "precision mediump float;\n");
+                        "precision highp float;\n"
+                        "precision highp int;\n");
             } else {
                 vertexShaderSource.prepend("#version 330\n");
                 fragmentShaderSource.prepend("#version 330\n");
