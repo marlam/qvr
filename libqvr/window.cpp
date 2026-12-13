@@ -170,6 +170,8 @@ QVRWindow::QVRWindow(QVRWindow* mainWindow, QVRObserver* observer, int windowInd
     _renderContext()
 {
     setSurfaceType(OpenGLSurface);
+    setMinimumSize(QSize(64, 64)); // set for all windows, including the hidden
+    // main window, to prevent Wayland from complaining about 0x0 size
     create();
     _winContext = new QOpenGLContext;
     if (!isMain()) {
@@ -242,7 +244,6 @@ QVRWindow::QVRWindow(QVRWindow* mainWindow, QVRObserver* observer, int windowInd
         } else {
             setTitle(config().id());
         }
-        setMinimumSize(QSize(64, 64));
         _screen = config().initialDisplayScreen();
         if (_screen < 0)
             _screen = QVRPrimaryScreen;
